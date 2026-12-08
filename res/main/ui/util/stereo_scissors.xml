@@ -363,7 +363,7 @@
 				</group>
 
 				<!-- Stereo and M/S adjust -->
-				<tabs id="adj_modes" hexpand="true" heading.gap="0">
+				<tabs id="amodes" hexpand="true" heading.gap="0">
 					<!-- Stereo -->
 					<vbox bg.color="bg_schema">
 						<hbox spacing="4" vreduce="true" activity=":lr_on">
@@ -580,11 +580,11 @@
 							<label text="labels.chan.side" activity=":ms_on"/>
 							<hbox hfill="false" activity=":ms_on">
 								<label text="labels.chan.mid" pad.r="6" activity=":ms_on"/>
-								<button id="ms_bpl" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase" activity=":ms_on"/>
+								<button id="ms_bpm" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase" activity=":ms_on"/>
 							</hbox>
 							<hbox hfill="false" activity=":ms_on">
 								<label text="labels.chan.side" pad.r="6" activity=":ms_on"/>
-								<button id="ms_bpr" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase" activity=":ms_on"/>
+								<button id="ms_bps" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase" activity=":ms_on"/>
 							</hbox>
 							<ui:with activity=":ms_on">
 								<label text="labels.chan.mid"/>
@@ -667,12 +667,12 @@
 
 								<hbox hfill="false" pad.h="6">
 									<label text="labels.chan.mid" pad.r="6"/>
-									<button id="ms_apl" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase"/>
+									<button id="ms_apm" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase"/>
 								</hbox>
 
 								<hbox hfill="false" pad.h="6">
 									<label text="labels.chan.side" pad.r="6"/>
-									<button id="ms_apr" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase"/>
+									<button id="ms_aps" ui:inject="Button_orange" font.name="lsp-icons" text="icons.actions.phase"/>
 								</hbox>
 
 								<!-- Row 3 -->

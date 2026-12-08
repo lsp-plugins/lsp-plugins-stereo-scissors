@@ -137,6 +137,7 @@ namespace lsp
             CONTROL("trim", "Signal trim", "Trim", U_DB, stereo_scissors_metadata::TRIM),
             TRIGGER("r_llufs", "Reset Long-Term Lufs Meter", "Reset LLUFS"),
             TRIGGER("r_ilufs", "Reset Integrated Lufs Meter", "Reset ILUFS"),
+            COMBO("amodes", "Adjust Modes Tab Selection", "Tab Selector", 0, adjust_modes),
 
             // Input
             IN_GAIN,
@@ -145,9 +146,6 @@ namespace lsp
             CONTROL("in_kn", "Input clipping knee", "Knee In", U_DB, stereo_scissors_metadata::CLIP_KNEE),
             METER_OUT_GAIN("in_cml", "Input clipping meter left", GAIN_AMP_0_DB),
             METER_OUT_GAIN("in_cmr", "Input clipping meter right", GAIN_AMP_0_DB),
-
-            // Tab Adjust Modes
-            COMBO("adj_modes", "Adjust Modes Tab Selection", "Tab selector", 0, adjust_modes),
 
             // Stereo stage
             SWITCH("lr_on", "Stereo processor on", "Stereo On", 1),

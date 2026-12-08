@@ -332,6 +332,7 @@ namespace lsp
             BIND_PORT(pTrim);
             BIND_PORT(pResetLLufs);
             BIND_PORT(pResetILufs);
+            SKIP_PORT("Adjust Modes Tab Selection");
 
             // Bind processor-specific ports
             lsp_trace("Binding input clipper");
