@@ -117,6 +117,13 @@ namespace lsp
             { NULL, NULL }
         };
 
+        static const port_item_t adjust_modes[] =
+        {
+            { "Stereo",             "stereo_scissors.stereo_adjust"                      },
+            { "MS",                 "stereo_scissors.ms_adjust"                          },
+            { NULL, NULL }
+        };
+
         static const port_t stereo_scissors_stereo_ports[] =
         {
             // Input and output audio ports
@@ -138,6 +145,9 @@ namespace lsp
             CONTROL("in_kn", "Input clipping knee", "Knee In", U_DB, stereo_scissors_metadata::CLIP_KNEE),
             METER_OUT_GAIN("in_cml", "Input clipping meter left", GAIN_AMP_0_DB),
             METER_OUT_GAIN("in_cmr", "Input clipping meter right", GAIN_AMP_0_DB),
+
+            // Tab Adjust Modes
+            COMBO("adj_modes", "Adjust Modes Tab Selection", "Tab selector", 0, adjust_modes),
 
             // Stereo stage
             SWITCH("lr_on", "Stereo processor on", "Stereo On", 1),

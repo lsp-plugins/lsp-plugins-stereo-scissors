@@ -26,6 +26,8 @@
 			"side_mid": "Side/Mid",
 			"sides": "Sides",
 			"stereo": "Stereo"
-		}
+		},
+		"ms_adjust": "Mid/Side Adjust",
+		"stereo_adjust": "Stereo Adjust"
 	}
 }
