@@ -278,6 +278,10 @@ namespace lsp
                 static float                decode_filter_gain(uint32_t slope, bool allpass);
                 static float                decode_filter_quality(uint32_t slope);
 
+                static void         dump(dspu::IStateDumper *v, const char *id, const stage_param_t *p);
+                static void         dump(dspu::IStateDumper *v, const char *id, const clipper_t *c);
+                static void         dump(dspu::IStateDumper *v, const char *id, const stage_t *s);
+
             protected:
                 void                reset_meters();
                 void                output_meters();

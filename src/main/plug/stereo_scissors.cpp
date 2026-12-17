@@ -1582,6 +1582,80 @@ namespace lsp
             output_meters();
         }
 
+        void stereo_scissors::dump(dspu::IStateDumper *v, const char *id, const stage_param_t *p)
+        {
+            v->begin_object(id, p, sizeof(stage_param_t));
+            {
+                v->writev("fPreGain", p->fPreGain, 2);
+                v->writev("fPan", p->fPan, 2);
+                v->writev("fPostGain", p->fPostGain, 2);
+                v->writev("fDelay", p->fDelay, 2);
+                v->write("fPreBalance", p->fPreBalance);
+                v->write("fPostBalance", p->fPostBalance);
+                v->write("fRotate", p->fRotate);
+                v->write("fRotateCos", p->fRotateCos);
+                v->write("fRotateSin", p->fRotateSin);
+                v->write("fFilterFreq", p->fFilterFreq);
+                v->write("nFilterSlope", p->nFilterSlope);
+            }
+            v->end_object();
+        }
+
+        void stereo_scissors::dump(dspu::IStateDumper *v, const char *id, const clipper_t *c)
+        {
+            v->begin_object(id, c, sizeof(clipper_t));
+            {
+                v->write("hFunc", c->hFunc);
+                v->write("fThreshold", c->fThreshold);
+                v->write("fReduce", c->fReduce);
+                v->write("fKnee", c->fKnee);
+                v->write("fScaling", c->fScaling);
+                v->write("fPreGainOld", c->fPreGainOld);
+                v->write("fPreGainNew", c->fPreGainNew);
+                v->writev("fLevel", c->fLevel, 2);
+
+                v->write("pGain", c->pGain);
+                v->write("pFunc", c->pFunc);
+                v->write("pThreshold", c->pThreshold);
+                v->write("pKnee", c->pKnee);
+                v->writev("pClip", c->pClip, 2);
+            }
+            v->end_object();
+        }
+
+        void stereo_scissors::dump(dspu::IStateDumper *v, const char *id, const stage_t *s)
+        {
+            v->begin_object(id, s, sizeof(stage_t));
+            {
+                v->write_object_array(s->sDelay, 2);
+                v->write_object_array(s->sBypass, 2);
+                v->write_object_array(s->sFilter, 2);
+
+                dump(v, "sOld", &s->sOld);
+                dump(v, "sNew", &s->sNew);
+
+                v->writev("vMeasure", s->vMeasure, 2);
+                v->write("nMeasure", s->nMeasure);
+
+                v->write("pOn", s->pOn);
+                v->write("pPhase", s->pPhase);
+                v->writev("pTrim", s->pTrim, 2);
+                v->writev("pPreGain", s->pPreGain, 2);
+                v->writev("pPan", s->pPan, 2);
+                v->write("pPreBalance", s->pPreBalance);
+                v->write("pRotate", s->pRotate);
+                v->write("pFilterOn", s->pFilterOn);
+                v->write("pFilterSlope", s->pFilterSlope);
+                v->write("pFilterFreq", s->pFilterFreq);
+                v->writev("pPostGain", s->pPostGain, 2);
+                v->writev("pPostInvert", s->pPostInvert, 2);
+                v->write("pPostBalance", s->pPostBalance);
+                v->write("pDelayShift", s->pDelayShift);
+                v->write("pMeasure", s->pMeasure);
+                v->writev("pMeasureLvl", s->pMeasureLvl, 2);
+            }
+        }
+
         void stereo_scissors::dump(dspu::IStateDumper *v) const
         {
             plug::Module::dump(v);
@@ -1603,10 +1677,50 @@ namespace lsp
             }
             v->end_array();
 
+            dump(v, "sInClip", &sInClip);
+            dump(v, "sOutClip", &sOutClip);
+            dump(v, "sLRProc", &sLRProc);
+            dump(v, "sMSProc", &sMSProc);
+
+            v->begin_array("vMeters", vMeters, MTRP_TOTAL);
+            for (size_t i=0; i<MTRP_TOTAL; ++i)
+            {
+                const meters_t * const m    = &vMeters[i];
+
+                v->writev("vValues", m->vValues, MTR_TOTAL);
+                v->write_object("sCorr", &m->sCorr);
+                v->write_object("sPanometer", &m->sPanometer);
+                v->write_object("sMSBalance", &m->sMSBalance);
+                v->write_object("sMLufs", &m->sMLufs);
+                v->write_object("sSLufs", &m->sSLufs);
+                v->write_object("sLLufs", &m->sLLufs);
+                v->write_object("sILufs", &m->sILufs);
+                v->write_object("sRMSMeter", &m->sRMSMeter);
+                v->write_object_array("sTPMeter", m->sTPMeter, 2);
+                v->writev("vPorts", m->vPorts, MTR_TOTAL);
+            }
+            v->end_array();
+
             v->writev("vBuffer", vBuffer, 2);
             v->writev("vRamp", vRamp, 2);
 
+            v->write("nGonioStrobe", nGonioStrobe);
+            v->write("nGonioPeriod", nGonioPeriod);
+            v->write("nInMode", nInMode);
+            v->write("nMonitoring", nMonitoring);
+            v->write("nMetering", nMetering);
+            v->write("fGonioScale", fGonioScale);
+
             v->write("pBypass", pBypass);
+            v->write("pInMode", pInMode);
+            v->write("pMonitoring", pMonitoring);
+            v->write("pMetering", pMetering);
+            v->write("pTrim", pTrim);
+
+            v->write("pGonioScale", pGonioScale);
+            v->write("pGoniometer", pGoniometer);
+            v->write("pResetLLufs", pResetLLufs);
+            v->write("pResetILufs", pResetILufs);
 
             v->write("pData", pData);
         }
