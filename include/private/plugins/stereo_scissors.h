@@ -61,6 +61,7 @@ namespace lsp
                 enum input_t
                 {
                     INP_STEREO,
+                    INP_MONO,
                     INP_MID_SIDE,
                     INP_SIDE_MID,
                 };
@@ -299,7 +300,7 @@ namespace lsp
                 void                process_meters(meters_t *m, const float *a, const float *b, size_t samples);
                 bool                process_filters(stage_t *stage, float *a, float *b, const float *in_a, const float *in_b, size_t offset, size_t total, size_t samples);
                 float               update_correlation(float value, dspu::Correlometer & corr, const float *a, const float *b, size_t samples);
-                bool                apply_input(float **outs, float **ins, size_t samples);
+                void                apply_input(float **outs, float **ins, size_t samples);
                 void                apply_monitoring(float **bufs, size_t samples);
                 void                update_stage_sample_rate(stage_t *stage, long sr);
                 inline float       *select_temp_buffer(const float *curr, size_t index);

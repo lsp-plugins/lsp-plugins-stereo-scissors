@@ -73,6 +73,7 @@
 	<li><b>Gain</b> - the gain applied to the input signal.</li>
 	<li><b>Trim</b> - the additional delta gain applied to the input signal.</li>
 	<li><b>Stereo</b> - the button that makes the plugin to interpret input signal as Left and Right audio channels.</li>
+	<li><b>Mono</b> - the button that converts the Left and Right input audio channels into two mono channels (right channel is duplicate of the left one).</li>
 	<li><b>Mid/Side</b> - the button that makes the plugin to interpret the first channel of input signal as Mid and the second channel as Side.</li>
 	<li><b>Side/Mid</b> - the button that makes the plugin to interpret the first channel of input signal as Side and the second channel as Mid.</li>
 	<li><b>Clipping</b> combo - the combo that allows to enable the simple input clipper and choose the form of the clipping function.</li>

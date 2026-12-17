@@ -44,9 +44,10 @@ namespace lsp
 
         static const port_item_t input_modes[] =
         {
-            { "Stereo",             "stereo_scissors.monitoring.stereo"       },
-            { "Mid/Side",           "stereo_scissors.monitoring.mid_side"     },
-            { "Side/Mid",           "stereo_scissors.monitoring.side_mid"     },
+            { "Stereo",             "stereo_scissors.monitoring.stereo"     },
+            { "Mono",               "stereo_scissors.monitoring.mono"       },
+            { "Mid/Side",           "stereo_scissors.monitoring.mid_side"   },
+            { "Side/Mid",           "stereo_scissors.monitoring.side_mid"   },
 
             { NULL, NULL }
         };

@@ -1321,21 +1321,37 @@ namespace lsp
             return true;
         }
 
-        bool stereo_scissors::apply_input(float **outs, float **ins, size_t samples)
+        void stereo_scissors::apply_input(float **outs, float **ins, size_t samples)
         {
             switch (nInMode)
             {
-                case INP_STEREO:
-                    break;
+                case INP_MONO:
+                    dsp::lr_to_mid(outs[0], ins[0], ins[1], samples);
+                    outs[1] = outs[0];
+                    ins[0]  = outs[0];
+                    ins[1]  = outs[0];
+                    return;
+
                 case INP_MID_SIDE:
                     dsp::ms_to_lr(outs[0], outs[1], ins[0], ins[1], samples);
-                    return true;
+                    ins[0]  = outs[0];
+                    ins[1]  = outs[1];
+                    return;
+
                 case INP_SIDE_MID:
                     dsp::ms_to_lr(outs[1], outs[0], ins[0], ins[1], samples);
-                    return true;
+                    ins[0]  = outs[0];
+                    ins[1]  = outs[1];
+                    return;
+
+                case INP_STEREO:
+                default:
+                    break;
             }
 
-            return false;
+            // No conversion - ins == outs
+            outs[0] = ins[0];
+            outs[1] = ins[1];
         }
 
         void stereo_scissors::apply_monitoring(float **bufs, size_t samples)
@@ -1481,16 +1497,7 @@ namespace lsp
                 cvt[1]              = vChannels[1].vConvert;
 
                 // Apply input setup
-                if (apply_input(cvt, ins, to_do))
-                {
-                    ins[0]              = cvt[0];
-                    ins[1]              = cvt[1];
-                }
-                else
-                {
-                    cvt[0]              = ins[0];
-                    cvt[1]              = ins[1];
-                }
+                apply_input(cvt, ins, to_do);
 
                 // Perform input metering
                 {

@@ -308,8 +308,9 @@
 						<vbox spacing="4" hexpand="false">
 							<ui:with hfill="true">
 								<button id="in_mode" text="lists.stereo_scissors.monitoring.stereo" value="0"/>
-								<button id="in_mode" text="lists.stereo_scissors.monitoring.mid_side" value="1"/>
-								<button id="in_mode" text="lists.stereo_scissors.monitoring.side_mid" value="2"/>
+								<button id="in_mode" text="lists.stereo_scissors.monitoring.mono" value="1"/>
+								<button id="in_mode" text="lists.stereo_scissors.monitoring.mid_side" value="2"/>
+								<button id="in_mode" text="lists.stereo_scissors.monitoring.side_mid" value="3"/>
 							</ui:with>
 						</vbox>
 
