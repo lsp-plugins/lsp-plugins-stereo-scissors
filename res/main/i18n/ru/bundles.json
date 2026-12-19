@@ -1,6 +1,6 @@
 {
 	"stereo_scissors": {
-		"description": "A plugin that allows to manipulate stereo signal parameters like\nMid/Side balance, Panning and Balance, stereo\nfield rotation and more.",
+		"description": "Плагин, которы позволяет управлять параметрами сигнала такими как\nбаланс мид/сайд, паронама и баланс, вращение стереополя и другими.",
 		"name": "Стерео Ножницы"
 	},
 	
