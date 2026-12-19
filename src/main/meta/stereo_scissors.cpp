@@ -252,7 +252,7 @@ namespace lsp
             "stereo_scissors",
             "Stereo Scissors",
             B_UTILITIES,
-            "", // TODO: provide ID of the video on YouTube
+            "AoANGpJqGIY",
             "A plugin that allows to manipulate stereo signal parameters like Mid/Side balance, "
             "Panning and Balance, stereo field rotation and more."
         };
