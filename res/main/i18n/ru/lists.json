@@ -1,0 +1,33 @@
+{
+	"stereo_scissors": {
+		"measure": {
+			"delay": "Задержка",
+			"filter": "Фильтр",
+			"panning": "Панорама",
+			"post_balance": "Пост-баланс",
+			"post_gain": "Пост-усиление",
+			"pre_balance": "Предбаланс",
+			"pre_gain":	"Предусиление",
+			"rotation": "Вращение"
+		},
+		"metering": {
+			"post": "После",
+			"pre": "Перед"
+		},
+		"monitoring": {			
+			"left": "Левый",
+			"left_only": "Только левый",
+			"mid_side": "Мид/Сайд",
+			"mono": "Моно",			
+			"reverse_stereo": "Реверс стерео",
+			"right": "Правый",
+			"right_only": "Только правый",
+			"side": "Сайд",
+			"side_mid": "Сайд/Мид",
+			"sides": "Стороны",
+			"stereo": "Стерео"
+		},
+		"ms_adjust": "Настройка Мид/Сайд",
+		"stereo_adjust": "Настройка Стерео"
+	}
+}
